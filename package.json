@@ -2,7 +2,6 @@
   "name": "bionicserverjsruntime",
   "version": "1.0.0",
   "description": "",
-  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -10,12 +9,8 @@
   "author": "Enzo Victorin",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
-    "@postlight/parser": "^2.2.3",
+    "@postlight/mercury-parser": "^2.2.1",
     "body-parser": "^1.20.0",
-    "ws": "^8.13.0"
-  },
-  "optionalDependencies": {
-    "bufferutil": "^4.0.7",
-    "utf-8-validate": "^6.0.3"
+    "express": "^4.18.1"
   }
 }
