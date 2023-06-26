@@ -1,26 +1,30 @@
-const express = require('express')
-const bodyParser = require('body-parser');
-const mercury = require('@postlight/mercury-parser')
+import { WebSocketServer } from 'ws';
+import Parser from '@postlight/parser';
 
-const app = express()
-app.use(bodyParser.json({  }));
 const port = 3000
+const wss = new WebSocketServer({ port: port });
 
-app.get('/', (req, res) => {
-    if (req.body.url == null) {
-      res.send("Missing URL")
-      return;
-    }
-    mercury.parse(req.body.url)
-    .then(result => {
-        res.send(result)
+wss.on('connection', function connection(ws, req) {
+  ws.on('message', function message(data) {
+    let parsed = JSON.parse(data)
+    Parser.parse(parsed.url, {
+      html: parsed.htmlString
+    }).then(result => {
+      let stringified = JSON.stringify(result)
+      ws.send(stringified)
     })
-    .catch(error => {
-      error.failed = true
-      res.send(error)
-    });
-})
+  });
 
-app.listen(port, () => {
-  console.log(`BionicServer's Javascript Runtime listening on port ${port}`)
-})
+  ws.on('close', function close() {
+    log(`Client ${req.socket.remoteAddress} disconnected`)
+  })
+
+  log(`Client ${req.socket.remoteAddress} connected`)
+});
+
+function log(message) {
+  console.log(`[ ${Date.now()} ] ${message}`)
+}
+
+
+log(`BionicServer's Javascript Runtime listening on port ${port}`)
