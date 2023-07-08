@@ -2,7 +2,7 @@ import { WebSocketServer } from 'ws';
 import Parser from '@postlight/parser';
 
 const port = 3000
-const wss = new WebSocketServer({ port: port });
+const wss = new WebSocketServer({ port: port, host: '0.0.0.0' });
 
 wss.on('connection', function connection(ws, req) {
   ws.on('message', function message(data) {
