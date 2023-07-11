@@ -13,6 +13,11 @@ wss.on('connection', function connection(ws, req) {
       let stringified = JSON.stringify(result)
       ws.send(stringified)
     })
+    .catch(error => {
+      error.failed = true
+      let stringified = JSON.stringify(error)
+      ws.send(stringified)
+    });
   });
 
   ws.on('close', function close() {
