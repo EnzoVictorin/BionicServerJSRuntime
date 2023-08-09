@@ -10,11 +10,14 @@ wss.on('connection', function connection(ws, req) {
     Parser.parse(parsed.url, {
       html: parsed.htmlString
     }).then(result => {
+      result.failed = false
+      result.url = parsed.url
       let stringified = JSON.stringify(result)
       ws.send(stringified)
     })
     .catch(error => {
       error.failed = true
+      error.url = parsed.url
       let stringified = JSON.stringify(error)
       ws.send(stringified)
     });
