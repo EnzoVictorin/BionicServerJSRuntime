@@ -11,6 +11,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@postlight/parser": "^2.2.3",
-    "ws": "^8.13.0"
+    "ws": "^8.17.1"
   }
 }
