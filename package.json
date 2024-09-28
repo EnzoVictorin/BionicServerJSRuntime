@@ -10,7 +10,7 @@
   "author": "Enzo Victorin",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
-    "@postlight/parser": "^2.2.3",
+    "@postlight/parser": "https://github.com/EnzoVictorin/postlight_parser.git",
     "ws": "^8.13.0"
   }
 }
