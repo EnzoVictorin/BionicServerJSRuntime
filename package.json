@@ -10,7 +10,7 @@
   "author": "Enzo Victorin",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
-    "@postlight/parser": "git+https://EnzoVictorin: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@github.com/EnzoVictorin/postlight_parser.git",
+    "@postlight/parser": "git+https://EnzoVictorin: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@github.com/EnzoVictorin/postlight_parser.git#cd56366b229be08ead8b43ee15b63a1e18d2833f",
     "ws": "^8.13.0"
   }
 }
